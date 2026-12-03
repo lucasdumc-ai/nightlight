@@ -23,6 +23,7 @@ Then open http://localhost:3000.
 - Saves on this computer only for now.
 - Break reminders are the simplest version: they work while the page is open and show an in-page message.
 - Daily phone time is a simple self-reported log saved in this browser, showing today and the last seven days.
+- The reminder countdown links to a local real-time clock page for the safety plan.
 
 ## What’s next
 

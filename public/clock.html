@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>night light · real time</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="clock-page">
+      <div class="eyebrow">Safety clock</div>
+      <h1 id="clockTime">--:--:--</h1>
+      <p id="clockDate">Loading the real local time…</p>
+      <p class="safety">This page only shows the real time. It is not an emergency bypass.</p>
+      <a class="back-link" href="/">Back to night light</a>
+    </main>
+    <script>
+      const time = document.querySelector("#clockTime");
+      const date = document.querySelector("#clockDate");
+      function updateClock() {
+        const now = new Date();
+        time.textContent = now.toLocaleTimeString("en-US");
+        date.textContent = now.toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+    </script>
+  </body>
+</html>
