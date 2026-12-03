@@ -28,6 +28,14 @@ Then open http://localhost:3000.
 - Improve the written entry and short video for the competition.
 - Consider the Maybe Later features only after the MVP is tested.
 
+## Vercel
+
+- The page is served from `public/` through `vercel.json`.
+- The AI server is the Vercel Function at `api/ai.js`.
+- Vercel reads `KEYGEN_URL` and `KEYGEN_TOKEN` from Project Settings → Environment Variables. Add both for Production (and Preview if you use previews), then redeploy.
+- No other Vercel setting is required for this project.
+- `.env` stays local and ignored. The token and AI key are never in the code or GitHub.
+
 ## Maybe Later
 
 - The user can set a timer to stop phone usage automatically.
