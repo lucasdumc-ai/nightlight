@@ -6,6 +6,8 @@ const starterState = {
     { id: "sample-1", label: "Homework", start: "16:00", end: "17:00" },
   ],
   blockedApps: ["Short videos", "Games"],
+  breakReminderMinutes: 30,
+  breakReminderEnabled: false,
 };
 
 export function loadState() {

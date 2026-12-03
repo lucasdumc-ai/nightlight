@@ -25,5 +25,6 @@ form { display: grid; gap: 12px; }
 .time-block:last-child { border-bottom: 0; }
 .muted, #savedNote { color: #9bb1c6; }
 .result { min-height: 88px; background: #07101c; border-radius: 14px; padding: 16px; white-space: pre-wrap; }
+.reminder-banner { margin-top: 14px; border: 1px solid #f0c36a; color: #ffe2a1; }
 .safety { color: #ffd991; border-left: 3px solid #ffca69; padding-left: 12px; }
 @media (max-width: 760px) { .hero, .grid { display: block; } .hero > * { margin-bottom: 16px; } .card { margin-bottom: 18px; } .triple { grid-template-columns: 1fr; } }

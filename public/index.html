@@ -37,7 +37,17 @@
         </article>
 
         <article class="card">
-          <div class="eyebrow">4 · Ask at the right moment</div>
+          <div class="eyebrow">4 · Breaks</div>
+          <h2>Remember to take a break</h2>
+          <p>Start a gentle reminder while this page is open. It does not block your phone.</p>
+          <form id="reminderForm" class="inline"><label>Every minutes<input id="breakMinutes" type="number" min="1" max="120" required></label><button id="reminderButton">Start reminders</button></form>
+          <p id="reminderStatus" class="muted">Reminders are off.</p>
+          <button id="demoReminder" type="button">Show demo reminder</button>
+          <div id="reminderBanner" class="result reminder-banner" role="alert" hidden></div>
+        </article>
+
+        <article class="card">
+          <div class="eyebrow">5 · Ask at the right moment</div>
           <h2>Check a fear</h2>
           <p>Pick a fear and press Check. Night Light asks its AI helper only now.</p>
           <form id="fearForm"><label>Your fear<input id="fear" placeholder="I will miss something if I put my phone away" required></label><button id="checkButton">Check with Night Light</button></form>

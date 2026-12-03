@@ -1,12 +1,31 @@
 import { loadState, saveState } from "./storage.js";
+import { createBreakReminder } from "./reminders.js";
 
 const state = loadState();
 const $ = (selector) => document.querySelector(selector);
 const appChoices = ["Short videos", "Games", "Social media", "Streaming"];
+const reminder = createBreakReminder({
+  onReminder: () => {
+    $("#reminderBanner").hidden = false;
+    $("#reminderBanner").textContent = "Break time: look away from your phone, stretch, or talk with your family for a few minutes.";
+  },
+  onTick: (remainingMs) => {
+    const status = $("#reminderStatus");
+    if (remainingMs === null) {
+      status.textContent = "Reminders are off.";
+      return;
+    }
+    const seconds = Math.ceil(remainingMs / 1000);
+    const minutes = Math.floor(seconds / 60);
+    const rest = String(seconds % 60).padStart(2, "0");
+    status.textContent = `Next break reminder in ${minutes}:${rest}. Keep this page open.`;
+  },
+});
 
 function render() {
   $("#goalMinutes").value = state.dailyGoalMinutes;
   $("#goalSummary").textContent = `${state.dailyGoalMinutes} minutes maximum each day`;
+  $("#breakMinutes").value = state.breakReminderMinutes;
   $("#blockList").innerHTML = appChoices.map((app) => `
     <label class="check-row"><input type="checkbox" data-app="${app}" ${state.blockedApps.includes(app) ? "checked" : ""}> ${app}</label>
   `).join("");
@@ -26,6 +45,27 @@ $("#goalForm").addEventListener("submit", (event) => {
   persist();
   render();
 });
+
+$("#reminderForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const minutes = Math.min(120, Math.max(1, Number($("#breakMinutes").value || 30)));
+  state.breakReminderMinutes = minutes;
+  state.breakReminderEnabled = true;
+  persist();
+  reminder.start(minutes);
+  $("#reminderButton").textContent = "Stop reminders";
+});
+
+$("#reminderButton").addEventListener("click", (event) => {
+  if (!state.breakReminderEnabled) return;
+  event.preventDefault();
+  state.breakReminderEnabled = false;
+  persist();
+  reminder.stop();
+  $("#reminderButton").textContent = "Start reminders";
+});
+
+$("#demoReminder").addEventListener("click", () => reminder.showDemoReminder());
 
 $("#blockList").addEventListener("change", (event) => {
   if (!event.target.matches("[data-app]")) return;

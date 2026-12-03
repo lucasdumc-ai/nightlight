@@ -21,6 +21,7 @@ Then open http://localhost:3000.
 - The Check button shows “Thinking…” and is disabled while waiting.
 - Safety guidance is shown and no emergency bypass is included.
 - Saves on this computer only for now.
+- Break reminders are the simplest version: they work while the page is open and show an in-page message.
 
 ## What’s next
 
