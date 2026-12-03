@@ -44,7 +44,7 @@ function recentUsageRows() {
     const date = new Date();
     date.setDate(date.getDate() - offset);
     const key = date.toLocaleDateString("en-CA");
-    const label = offset === 0 ? "Today" : date.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+    const label = offset === 0 ? "Today" : date.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
     const minutes = state.usageMinutesByDate[key] || 0;
     rows.push(`<div class="usage-row"><span>${label}</span><strong>${minutes} min</strong></div>`);
   }
