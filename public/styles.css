@@ -23,6 +23,9 @@ form { display: grid; gap: 12px; }
 .check-row input { width: auto; }
 .time-block { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #244463; }
 .time-block:last-child { border-bottom: 0; }
+.usage-history { margin-top: 12px; }
+.usage-row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #244463; color: #c4d6e8; }
+.usage-row:last-child { border-bottom: 0; }
 .muted, #savedNote { color: #9bb1c6; }
 .result { min-height: 88px; background: #07101c; border-radius: 14px; padding: 16px; white-space: pre-wrap; }
 .reminder-banner { margin-top: 14px; border: 1px solid #f0c36a; color: #ffe2a1; }

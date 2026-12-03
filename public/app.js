@@ -1,4 +1,4 @@
-import { loadState, saveState } from "./storage.js";
+import { loadState, saveState, todayKey } from "./storage.js";
 import { createBreakReminder } from "./reminders.js";
 
 const state = loadState();
@@ -32,6 +32,23 @@ function render() {
   $("#timeBlocks").innerHTML = state.timeBlocks.map((block) => `
     <div class="time-block"><strong>${block.label}</strong><span>${block.start}–${block.end}</span></div>
   `).join("") || "<p class=\"muted\">No study blocks yet.</p>";
+  const todayMinutes = state.usageMinutesByDate[todayKey()] || 0;
+  $("#todayUsage").textContent = `${todayMinutes} minutes today`;
+  $("#usageMinutes").value = todayMinutes;
+  $("#usageHistory").innerHTML = recentUsageRows();
+}
+
+function recentUsageRows() {
+  const rows = [];
+  for (let offset = 0; offset < 7; offset += 1) {
+    const date = new Date();
+    date.setDate(date.getDate() - offset);
+    const key = date.toLocaleDateString("en-CA");
+    const label = offset === 0 ? "Today" : date.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+    const minutes = state.usageMinutesByDate[key] || 0;
+    rows.push(`<div class="usage-row"><span>${label}</span><strong>${minutes} min</strong></div>`);
+  }
+  return rows.join("");
 }
 
 function persist() {
@@ -42,6 +59,14 @@ function persist() {
 $("#goalForm").addEventListener("submit", (event) => {
   event.preventDefault();
   state.dailyGoalMinutes = Math.max(1, Number($("#goalMinutes").value || 1));
+  persist();
+  render();
+});
+
+$("#usageForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const minutes = Math.min(1440, Math.max(0, Number($("#usageMinutes").value || 0)));
+  state.usageMinutesByDate[todayKey()] = minutes;
   persist();
   render();
 });
