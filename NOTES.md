@@ -2,6 +2,32 @@ After each save point, push it to GitHub.
 The AI key comes from getKey().
 OpenAI model with “luna” in its name: gpt-5.6-luna.
 
+## How to run
+
+From the project folder, run:
+
+`node server/app.js`
+
+Then open http://localhost:3000.
+
+## What’s done
+
+- Version 1 web MVP is running.
+- Daily phone-use goal saves in this browser.
+- Focused-work time blocks save in this browser.
+- Study-block app choices save in this browser.
+- The AI helper uses getKey() on the server and keeps the key off the page.
+- The AI answers only after the user picks a fear and presses Check.
+- The Check button shows “Thinking…” and is disabled while waiting.
+- Safety guidance is shown and no emergency bypass is included.
+- Saves on this computer only for now.
+
+## What’s next
+
+- Show the MVP to a few students and record what is confusing.
+- Improve the written entry and short video for the competition.
+- Consider the Maybe Later features only after the MVP is tested.
+
 ## Maybe Later
 
 - The user can set a timer to stop phone usage automatically.

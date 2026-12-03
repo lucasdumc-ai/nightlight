@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>night light</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <div><div class="eyebrow">A calmer night starts here</div><h1>night light</h1><p>Make a clear plan for your phone before it steals your bedtime.</p></div>
+        <div class="tag">MVP demo</div>
+      </header>
+
+      <section class="grid">
+        <article class="card">
+          <div class="eyebrow">1 · Main job</div>
+          <h2>Set a daily phone goal</h2>
+          <p id="goalSummary"></p>
+          <form id="goalForm" class="inline"><label>Minutes per day<input id="goalMinutes" type="number" min="1" max="1440" required></label><button>Save goal</button></form>
+          <p id="savedNote" class="muted">Saves on this computer only for now.</p>
+        </article>
+
+        <article class="card">
+          <div class="eyebrow">2 · Focus</div>
+          <h2>Make a study block</h2>
+          <form id="blockForm"><label>Name<input id="blockLabel" placeholder="Math homework" required></label><div class="triple"><label>Start<input id="blockStart" type="time" required></label><label>End<input id="blockEnd" type="time" required></label><button>Add block</button></div></form>
+          <div id="timeBlocks"></div>
+        </article>
+
+        <article class="card">
+          <div class="eyebrow">3 · Choose</div>
+          <h2>Choose apps to block</h2>
+          <p class="muted">This demo records your study plan. Real phone blocking will be added after the MVP.</p>
+          <div id="blockList"></div>
+        </article>
+
+        <article class="card">
+          <div class="eyebrow">4 · Ask at the right moment</div>
+          <h2>Check a fear</h2>
+          <p>Pick a fear and press Check. Night Light asks its AI helper only now.</p>
+          <form id="fearForm"><label>Your fear<input id="fear" placeholder="I will miss something if I put my phone away" required></label><button id="checkButton">Check with Night Light</button></form>
+          <div id="aiResult" class="result" aria-live="polite">Your answer will appear here.</div>
+        </article>
+
+        <article class="card wide">
+          <h2>Safety first</h2>
+          <p class="safety">Night Light does not offer an emergency bypass in this MVP. If a timer or time feels wrong, use a real clock or time page. Never depend on the app for an emergency.</p>
+        </article>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

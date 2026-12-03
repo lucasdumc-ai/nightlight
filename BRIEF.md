@@ -56,3 +56,15 @@ Website: PubMed Central, part of the U.S. National Institutes of Health
 - Facts it must use: Outcomes Among US Teenagers.
 - Rules it must follow: never get the time mixed up.
 - How to answer: sort and easy, what will happen, then why.
+
+## Version 1 build decisions
+
+- Platform: a simple web app that runs on this computer.
+- Save data in the browser with localStorage for now, using made-up sample items only.
+- Keep browser saving in one small file so it can be replaced by a real database later.
+- Keep the AI key on the local server. Never send the key or token to the page.
+- The server gets the key only from getKey() and sends the AI instructions above with every AI request.
+- The AI is asked only when the user picks a fear and presses Check.
+- While the AI is working, show “Thinking…” and disable the Check button.
+- If AI fails, show a friendly message asking the user to check the internet.
+- Keep the MVP focused on the four MVP features and leave Maybe Later features out.
