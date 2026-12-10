@@ -42,7 +42,7 @@ function render() {
   const socialBlocking = state.appBlockingEnabled && state.blockedApps.includes("Social media");
   $("#socialSiteDemo").hidden = !socialBlocking;
   $("#timeBlocks").innerHTML = state.timeBlocks.map((block) => `
-    <div class="time-block"><strong>${block.label}</strong><span>${block.start}–${block.end}</span></div>
+    <div class="time-block"><div><strong>${block.label}</strong><span class="time-range">${block.start}–${block.end}</span></div><button type="button" class="delete-block" data-delete-block="${block.id}">Delete</button></div>
   `).join("") || "<p class=\"muted\">No study blocks yet.</p>";
   const todayMinutes = state.usageMinutesByDate[todayKey()] || 0;
   $("#todayUsage").textContent = `${todayMinutes} minutes today`;
@@ -148,6 +148,14 @@ $("#blockForm").addEventListener("submit", (event) => {
   if (!label || !start || !end) return;
   state.timeBlocks.push({ id: crypto.randomUUID(), label, start, end });
   event.target.reset();
+  persist();
+  render();
+});
+
+$("#timeBlocks").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-delete-block]");
+  if (!button) return;
+  state.timeBlocks = state.timeBlocks.filter((block) => block.id !== button.dataset.deleteBlock);
   persist();
   render();
 });

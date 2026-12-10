@@ -34,6 +34,8 @@ form { display: grid; gap: 12px; }
 .warning-dialog h3 { margin-top: 0; color: #ffe2a1; }
 .time-block { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #244463; }
 .time-block:last-child { border-bottom: 0; }
+.time-range { display: block; margin-top: 4px; color: #9bb1c6; }
+.delete-block { padding: 8px 10px; background: #5a2d39; color: #ffd7df; }
 .usage-history { margin-top: 12px; }
 .usage-row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid #244463; color: #c4d6e8; }
 .usage-row:last-child { border-bottom: 0; }
