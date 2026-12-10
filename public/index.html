@@ -46,7 +46,11 @@
             <button type="button" class="site-button" data-social-site="Instagram">Instagram</button>
             <button type="button" class="site-button" data-social-site="TikTok">TikTok</button>
           </div>
-          <div id="siteWarning" class="site-warning" role="alert" hidden></div>
+          <dialog id="siteWarningDialog" class="warning-dialog">
+            <h3>Stay on track</h3>
+            <p id="siteWarning" role="alert"></p>
+            <form method="dialog"><button>Close</button></form>
+          </dialog>
         </article>
 
         <article class="card">

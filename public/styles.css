@@ -28,7 +28,9 @@ form { display: grid; gap: 12px; }
 .blocked-app { padding: 8px 10px; background: #553b1d; color: #ffe2a1; }
 .site-demo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; padding: 12px; border: 1px solid #43749a; border-radius: 14px; color: #b9eaff; }
 .site-button { padding: 8px 10px; }
-.site-warning { margin-top: 10px; padding: 12px; border-radius: 14px; background: #553b1d; border: 1px solid #f0c36a; color: #ffe2a1; }
+.warning-dialog { max-width: 360px; border: 1px solid #f0c36a; border-radius: 18px; padding: 22px; background: #10243b; color: #f4f8ff; box-shadow: 0 20px 70px rgba(0,0,0,.5); }
+.warning-dialog::backdrop { background: rgba(0,0,0,.65); }
+.warning-dialog h3 { margin-top: 0; color: #ffe2a1; }
 .time-block { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #244463; }
 .time-block:last-child { border-bottom: 0; }
 .usage-history { margin-top: 12px; }
