@@ -24,6 +24,7 @@ form { display: grid; gap: 12px; }
 .block-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 .secondary { background: #294660; color: #e8f5ff; }
 .block-status { color: #b9eaff; min-height: 24px; }
+.block-warning { padding: 12px; border-left: 3px solid #f0c36a; border-radius: 8px; background: rgba(85, 59, 29, .45); color: #ffe2a1; }
 .blocked-app-demo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; padding: 12px; border: 1px solid #f0c36a; border-radius: 14px; color: #ffe2a1; }
 .blocked-app { padding: 8px 10px; background: #553b1d; color: #ffe2a1; }
 .site-demo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; padding: 12px; border: 1px solid #43749a; border-radius: 14px; color: #b9eaff; }
