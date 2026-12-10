@@ -18,6 +18,7 @@ Then open http://localhost:3000.
 - Study-block app choices save in this browser.
 - App blocking now has a working browser demo: choose apps, start a focus session, and clicking a selected app shows that it is blocked during the session. It does not control other phone apps yet.
 - When Social media is selected and the block is on, the demo shows a pop-up warning for YouTube, Instagram, or TikTok. A normal web app cannot intercept other browser tabs or phone apps.
+- A separate `browser-extension/` folder contains a Chrome/Edge extension that shows a YouTube alert when a YouTube tab opens. Load it as an unpacked extension in a regular browser; the Codex in-app browser cannot load extensions.
 - The AI helper uses getKey() on the server and keeps the key off the page.
 - The AI answers only after the user picks a fear and presses Check.
 - The Check button shows “Thinking…” and is disabled while waiting.

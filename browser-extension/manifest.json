@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Night Light YouTube Alert",
+  "version": "1.0.0",
+  "description": "Shows a Night Light reminder when YouTube opens.",
+  "content_scripts": [
+    {
+      "matches": [
+        "*://youtube.com/*",
+        "*://www.youtube.com/*",
+        "*://m.youtube.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
