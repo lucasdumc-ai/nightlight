@@ -32,8 +32,14 @@
         <article class="card">
           <div class="eyebrow">3 · Choose</div>
           <h2>Choose apps to block</h2>
-          <p class="muted">This demo records your study plan. Real phone blocking will be added after the MVP.</p>
+          <p class="muted">Choose apps, then start a focus session. This browser demo shows the block here; it cannot control other phone apps yet.</p>
           <div id="blockList"></div>
+          <div class="block-actions">
+            <button id="startBlocking" type="button">Start app block</button>
+            <button id="stopBlocking" type="button" class="secondary">Stop app block</button>
+          </div>
+          <p id="blockStatus" class="block-status" aria-live="polite"></p>
+          <div id="blockedAppDemo" class="blocked-app-demo" hidden></div>
         </article>
 
         <article class="card">

@@ -21,6 +21,11 @@ form { display: grid; gap: 12px; }
 .triple { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
 .check-row { display: flex; gap: 10px; align-items: center; margin: 10px 0; }
 .check-row input { width: auto; }
+.block-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.secondary { background: #294660; color: #e8f5ff; }
+.block-status { color: #b9eaff; min-height: 24px; }
+.blocked-app-demo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; padding: 12px; border: 1px solid #f0c36a; border-radius: 14px; color: #ffe2a1; }
+.blocked-app { padding: 8px 10px; background: #553b1d; color: #ffe2a1; }
 .time-block { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #244463; }
 .time-block:last-child { border-bottom: 0; }
 .usage-history { margin-top: 12px; }

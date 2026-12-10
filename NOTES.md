@@ -16,6 +16,7 @@ Then open http://localhost:3000.
 - Daily phone-use goal saves in this browser.
 - Focused-work time blocks save in this browser.
 - Study-block app choices save in this browser.
+- App blocking now has a working browser demo: choose apps, start a focus session, and clicking a selected app shows that it is blocked during the session. It does not control other phone apps yet.
 - The AI helper uses getKey() on the server and keeps the key off the page.
 - The AI answers only after the user picks a fear and presses Check.
 - The Check button shows “Thinking…” and is disabled while waiting.

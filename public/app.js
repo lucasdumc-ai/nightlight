@@ -29,6 +29,16 @@ function render() {
   $("#blockList").innerHTML = appChoices.map((app) => `
     <label class="check-row"><input type="checkbox" data-app="${app}" ${state.blockedApps.includes(app) ? "checked" : ""}> ${app}</label>
   `).join("");
+  const hasBlockedApps = state.blockedApps.length > 0;
+  $("#startBlocking").disabled = !hasBlockedApps || state.appBlockingEnabled;
+  $("#stopBlocking").disabled = !state.appBlockingEnabled;
+  $("#blockStatus").textContent = state.appBlockingEnabled
+    ? `App block is on for: ${state.blockedApps.join(", ")}.`
+    : hasBlockedApps ? "App block is off. Start it when your study block begins." : "Choose at least one app first.";
+  $("#blockedAppDemo").hidden = !state.appBlockingEnabled;
+  $("#blockedAppDemo").innerHTML = state.appBlockingEnabled
+    ? `<strong>Try the block:</strong>${state.blockedApps.map((app) => `<button type="button" class="blocked-app" data-blocked-app="${app}">${app}</button>`).join("")}<span id="blockedAppMessage" class="muted" aria-live="polite"></span>`
+    : "";
   $("#timeBlocks").innerHTML = state.timeBlocks.map((block) => `
     <div class="time-block"><strong>${block.label}</strong><span>${block.start}–${block.end}</span></div>
   `).join("") || "<p class=\"muted\">No study blocks yet.</p>";
@@ -96,7 +106,28 @@ $("#blockList").addEventListener("change", (event) => {
   if (!event.target.matches("[data-app]")) return;
   const app = event.target.dataset.app;
   state.blockedApps = event.target.checked ? [...new Set([...state.blockedApps, app])] : state.blockedApps.filter((item) => item !== app);
+  if (state.appBlockingEnabled && !state.blockedApps.length) state.appBlockingEnabled = false;
   persist();
+  render();
+});
+
+$("#startBlocking").addEventListener("click", () => {
+  if (!state.blockedApps.length) return;
+  state.appBlockingEnabled = true;
+  persist();
+  render();
+});
+
+$("#stopBlocking").addEventListener("click", () => {
+  state.appBlockingEnabled = false;
+  persist();
+  render();
+});
+
+$("#blockedAppDemo").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-blocked-app]");
+  if (!button || !state.appBlockingEnabled) return;
+  $("#blockedAppMessage").textContent = `${button.dataset.blockedApp} is blocked during this focus session. Take a break or keep working.`;
 });
 
 $("#blockForm").addEventListener("submit", (event) => {
