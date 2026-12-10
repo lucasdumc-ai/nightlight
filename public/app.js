@@ -39,6 +39,9 @@ function render() {
   $("#blockedAppDemo").innerHTML = state.appBlockingEnabled
     ? `<strong>Try the block:</strong>${state.blockedApps.map((app) => `<button type="button" class="blocked-app" data-blocked-app="${app}">${app}</button>`).join("")}<span id="blockedAppMessage" class="muted" aria-live="polite"></span>`
     : "";
+  const socialBlocking = state.appBlockingEnabled && state.blockedApps.includes("Social media");
+  $("#socialSiteDemo").hidden = !socialBlocking;
+  $("#siteWarning").hidden = true;
   $("#timeBlocks").innerHTML = state.timeBlocks.map((block) => `
     <div class="time-block"><strong>${block.label}</strong><span>${block.start}–${block.end}</span></div>
   `).join("") || "<p class=\"muted\">No study blocks yet.</p>";
@@ -128,6 +131,14 @@ $("#blockedAppDemo").addEventListener("click", (event) => {
   const button = event.target.closest("[data-blocked-app]");
   if (!button || !state.appBlockingEnabled) return;
   $("#blockedAppMessage").textContent = `${button.dataset.blockedApp} is blocked during this focus session. Take a break or keep working.`;
+});
+
+$("#socialSiteDemo").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-social-site]");
+  if (!button || !state.appBlockingEnabled || !state.blockedApps.includes("Social media")) return;
+  const site = button.dataset.socialSite;
+  $("#siteWarning").hidden = false;
+  $("#siteWarning").textContent = `${site} is blocked during this focus session. Keep working or take a planned break.`;
 });
 
 $("#blockForm").addEventListener("submit", (event) => {
